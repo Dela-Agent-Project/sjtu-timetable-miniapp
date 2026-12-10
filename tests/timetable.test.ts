@@ -108,13 +108,21 @@ test('cache survives restart and empty sync; Shanghai queries distinguish missin
     assert.equal(result.coverage.complete, true);
     assert.equal(result.items[0].startAt, '2026-09-14T00:00:00.000Z');
     assert.equal(result.items[0].endAt, '2026-09-14T01:40:00.000Z');
+    const outside = store.query({
+      semester,
+      startAt: '2027-04-01T00:00:00Z',
+      endAt: '2027-04-02T00:00:00Z',
+    });
+    assert.equal(outside.items.length, 0);
+    assert.equal(outside.coverage.complete, false);
+    assert.match(outside.coverage.warnings.join(' '), /教学周/);
     assert.throws(() => store.replace({ ...fixture(), lessons: [] }));
     await store.setSemesterStart(semester, '2026-09-21');
     const reloaded = await createStore(dir);
     assert.equal(reloaded.term(semester).lessons.length, 1);
     assert.equal(reloaded.term(semester).semesterStart, '2026-09-21');
     assert.equal(reloaded.query(range).items.length, 0);
-    assert.equal(reloaded.query(range).coverage.complete, true);
+    assert.equal(reloaded.query(range).coverage.complete, false);
     assert.throws(() => store.query({ ...range, endAt: range.startAt }));
     assert.ok((await readFile(join(dir, 'timetable.json'), 'utf8')).includes('测试课程'));
   } finally {

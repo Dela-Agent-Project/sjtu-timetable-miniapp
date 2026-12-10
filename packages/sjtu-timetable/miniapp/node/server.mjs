@@ -38709,6 +38709,9 @@ function lessonOccurrences(lessons, semesterStart2, startAt, endAt) {
   const day = 864e5;
   const monday = date5.getTime() - (date5.getUTCDay() + 6) % 7 * day - 8 * 36e5;
   const rangeStart = Date.parse(startAt), rangeEnd = Date.parse(endAt);
+  const lastWeek = Math.max(0, ...lessons.flatMap((lesson) => lesson.weekNumbers));
+  if (rangeStart < monday || rangeEnd > monday + lastWeek * 7 * day)
+    warnings.push("\u67E5\u8BE2\u8303\u56F4\u8D85\u51FA\u5DF2\u7F13\u5B58\u7684\u6559\u5B66\u5468\uFF0C\u8BF7\u786E\u8BA4\u5B66\u671F\u6216\u540C\u6B65\u5BF9\u5E94\u5B66\u671F\uFF0C\u4E0D\u80FD\u636E\u6B64\u5224\u65AD\u6CA1\u6709\u8BFE\u7A0B\u3002");
   for (const lesson of lessons) {
     const start2 = classPeriods[lesson.startPeriod - 1]?.[0];
     const end = classPeriods[lesson.endPeriod - 1]?.[1];

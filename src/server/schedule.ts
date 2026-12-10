@@ -27,6 +27,9 @@ export function lessonOccurrences(
   const monday = date.getTime() - ((date.getUTCDay() + 6) % 7) * day - 8 * 3600000;
   const rangeStart = Date.parse(startAt),
     rangeEnd = Date.parse(endAt);
+  const lastWeek = Math.max(0, ...lessons.flatMap((lesson) => lesson.weekNumbers));
+  if (rangeStart < monday || rangeEnd > monday + lastWeek * 7 * day)
+    warnings.push('查询范围超出已缓存的教学周，请确认学期或同步对应学期，不能据此判断没有课程。');
   for (const lesson of lessons) {
     const start = classPeriods[lesson.startPeriod - 1]?.[0];
     const end = classPeriods[lesson.endPeriod - 1]?.[1];
