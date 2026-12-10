@@ -65,18 +65,15 @@ export function WeekCalendar({
 
   return (
     <div className="@container min-h-0 flex-1 overflow-auto">
-      {/* 按内容区宽度切换，给七列课程留出阅读空间，也适配 MiniMax 侧栏。 */}
-      <div className="hidden min-w-240 @min-[960px]:block">
+      {/* 沿用 Dela 的容器断点，适配 MiniMax 侧栏中的可用宽度。 */}
+      <div className="hidden min-w-215 @min-[860px]:block">
         <div className="sticky top-0 z-drawer grid grid-cols-[3.625rem_repeat(7,minmax(6.875rem,1fr))] border-b border-line bg-surface/95 backdrop-blur">
           <div className="sticky left-0 bg-surface" />
           {weekDays.map((day, index) => {
             const date = weekStart ? addDays(weekStart, index) : null;
             const today = date ? dateKey(date) === dateKey(now) : false;
             return (
-              <div
-                className={cn('border-l px-2 py-2.5 text-center', today && 'bg-inset')}
-                key={day}
-              >
+              <div className="border-l px-2 py-2 text-center" key={day}>
                 <span className="text-xs text-ink-3">{day}</span>
                 {date ? (
                   <strong
@@ -130,10 +127,7 @@ export function WeekCalendar({
               })),
             );
             return (
-              <div
-                className={cn('relative border-l', currentDayIndex === index && 'bg-inset/50')}
-                key={day}
-              >
+              <div className="relative border-l" key={day}>
                 {dailyLessons.map((lesson) => (
                   <LessonBlock
                     date={date}
@@ -156,7 +150,7 @@ export function WeekCalendar({
           })}
         </div>
       </div>
-      <div className="hidden gap-5 p-4 @max-[960px]:grid">
+      <div className="hidden gap-5 p-3 @max-[860px]:grid">
         {weekDays.map((day, index) => {
           const date = weekStart ? addDays(weekStart, index) : null;
           const dailyLessons = lessons.filter((lesson) => lesson.weekday === index + 1);
@@ -198,7 +192,7 @@ function LessonBlock({
   const start = periodBoundary(lesson.startPeriod, 'start');
   const end = periodBoundary(lesson.endPeriod, 'end');
   const open = () => onOpen({ lesson, date });
-  // 单节课只显示名称；空间足够时逐行显示教室、节次与教师，避免文字被裁半。
+  // 沿用 Dela 的内容顺序和高度档位；原生 button 显式靠上，保持 article 的排版。
   const height = minutesToRem(end - start);
   const showMeta = height >= blockHeights.twoRows;
   const showPeriods = height >= blockHeights.threeRows;
@@ -207,7 +201,7 @@ function LessonBlock({
       <TooltipTrigger asChild>
         <button
           type="button"
-          className="absolute z-10 flex cursor-pointer flex-col items-start justify-start overflow-hidden rounded-card border-l-2 border-current/20 px-2 py-1.5 text-left outline-none transition-shadow hover:shadow-hairline focus-visible:ring-3 focus-visible:ring-accent-tint"
+          className="absolute z-10 flex cursor-pointer flex-col items-start justify-start overflow-hidden rounded-card px-2 py-1.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-accent-tint"
           onClick={open}
           style={{
             ...calendarColorStyle(colorFor(lesson.courseCode || lesson.courseName)),
@@ -216,30 +210,19 @@ function LessonBlock({
             width: `calc(${layout.width}% - 0.25rem)`,
           }}
         >
-          <strong
-            className={cn(
-              'w-full shrink-0 break-words text-sm font-semibold leading-4',
-              height >= 5 ? 'line-clamp-2' : 'line-clamp-1',
-            )}
-          >
+          <strong className="block w-full shrink-0 break-words text-xs font-semibold leading-tight">
             {lesson.courseName}
           </strong>
           {showMeta && (
-            <span className="mt-0.5 block w-full shrink-0 truncate text-xs leading-4 opacity-90">
-              {lesson.classroom || '地点未定'}
+            <span className="mt-0.5 block w-full shrink-0 truncate text-xs leading-none opacity-75">
+              {[lesson.teacher, lesson.classroom].filter(Boolean).join(' · ') || '地点未定'}
             </span>
           )}
           {showPeriods && (
-            <span className="block w-full shrink-0 truncate text-xs leading-4 opacity-70">
-              第 {lesson.startPeriod}
-              {lesson.endPeriod !== lesson.startPeriod ? `–${lesson.endPeriod}` : ''} 节
+            <span className="block w-full shrink-0 truncate text-xs leading-none opacity-75">
+              {lesson.periodsText}
             </span>
           )}
-          {height >= 6.5 && lesson.teacher ? (
-            <span className="mt-0.5 block w-full shrink-0 truncate text-xs leading-4 opacity-70">
-              {lesson.teacher}
-            </span>
-          ) : null}
         </button>
       </TooltipTrigger>
       <TooltipContent className="grid gap-0.5 px-3 py-2 text-left font-normal">

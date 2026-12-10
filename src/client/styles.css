@@ -17,6 +17,8 @@ html {
 }
 body {
   overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 * {
   scrollbar-width: thin;
