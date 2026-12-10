@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { addDays, dayMilliseconds, mondayOf } from '../ui/lib/dates';
 
 export const timelineStart = 8 * 60;
-export const timelineEnd = 24 * 60;
+export const timelineEnd = 22 * 60;
 
 /** 时间轴刻度：1rem 折 20 分钟。与块内文字同为 rem 以随字号缩放；
  *  写成固定 px 会让块高停在旧尺寸，行数阈值随之失效。 */
@@ -11,9 +11,8 @@ export function minutesToRem(minutes: number): number {
   return minutes / 20;
 }
 
-/** 事件块高度档位（rem）：twoRows、threeRows 起分别放第二、三行，
- *  对齐 55 / 75 分钟的课时边界。 */
-export const blockHeights = { min: 1.75, twoRows: 2.75, threeRows: 3.75 } as const;
+/** 卡片按可用高度逐行显示，字号和高度一起按 rem 缩放。 */
+export const blockHeights = { min: 2, twoRows: 3, threeRows: 4 } as const;
 
 export function parseDate(value: string): Date {
   return new Date(`${value}T00:00:00`);

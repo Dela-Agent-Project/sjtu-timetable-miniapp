@@ -107,56 +107,57 @@ export function TimetableView() {
 
   return (
     <div className="relative flex h-full min-h-0 flex-col bg-surface">
-      <header className="border-b border-line bg-surface/95 px-4 py-2 backdrop-blur max-md:px-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="mr-1 min-w-0">
-            <h1 className="flex items-center gap-2 truncate text-lg font-semibold tracking-tight">
-              <CalendarDays className="size-5" />
+      <header className="border-b border-line bg-surface px-5 py-4 max-md:px-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+              <CalendarDays className="size-5 shrink-0 text-ink-3" />
               {headerTitle}
             </h1>
-            <p className="text-xs text-ink-3">{semesterLabel(semester)}</p>
+            <p className="mt-1 text-xs leading-5 text-ink-3">
+              {semesterWeekStart ? `第 ${selectedWeek} 教学周` : '开学日期未设置'}
+              {state.lastSyncedAt ? ` · 本周 ${weekLessons.length} 次课` : ' · 尚未同步'}
+            </p>
           </div>
-          <div className="flex items-center rounded-control border border-line bg-surface shadow-hairline">
-            <Button
-              aria-label="上一段时间"
-              className="rounded-r-none"
-              onClick={() => step(-1)}
-              size="icon-sm"
-              variant="ghost"
-            >
-              <ChevronLeft />
-            </Button>
-            <Button className="rounded-none border-x" onClick={goToday} size="sm" variant="ghost">
-              本周
-            </Button>
-            <Button
-              aria-label="下一段时间"
-              className="rounded-l-none"
-              onClick={() => step(1)}
-              size="icon-sm"
-              variant="ghost"
-            >
-              <ChevronRight />
-            </Button>
-          </div>
-          <div className="ml-auto flex items-center gap-2">
-            <Button disabled={busy} onClick={() => void sync(true)} size="sm" variant="ghost">
-              <LogIn className="size-3.5" />
-              登录
-            </Button>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center rounded-control border border-line bg-surface shadow-hairline">
+              <Button
+                aria-label="上一周"
+                className="rounded-r-none"
+                disabled={selectedWeek === weeks[0]}
+                onClick={() => step(-1)}
+                size="icon-md"
+                variant="ghost"
+              >
+                <ChevronLeft />
+              </Button>
+              <Button className="rounded-none border-x" onClick={goToday} variant="ghost">
+                本周
+              </Button>
+              <Button
+                aria-label="下一周"
+                className="rounded-l-none"
+                disabled={selectedWeek === lastWeek}
+                onClick={() => step(1)}
+                size="icon-md"
+                variant="ghost"
+              >
+                <ChevronRight />
+              </Button>
+            </div>
             <Button
               aria-label="同步课表"
               disabled={busy}
               onClick={() => void sync(false)}
-              size="icon-sm"
               title={formatSyncTime(state.lastSyncedAt)}
-              variant="ghost"
+              variant="outline"
             >
               <RefreshCw className={cn('size-3.5', busy && 'animate-spin')} />
+              {busy ? '同步中' : '同步课表'}
             </Button>
           </div>
         </div>
-        <div className="mt-2 flex flex-wrap items-center gap-2">
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <Select onValueChange={setRequestedSemester} value={semester}>
             <SelectTrigger aria-label="学期">
               <SelectValue />
@@ -186,6 +187,13 @@ export function TimetableView() {
             semester={semester}
             semesterStart={state.semesterStart}
           />
+          <div className="ml-auto flex items-center gap-2">
+            <span className="text-xs text-ink-3">{formatSyncTime(state.lastSyncedAt)}</span>
+            <Button disabled={busy} onClick={() => void sync(true)} size="sm" variant="ghost">
+              <LogIn className="size-3.5" />
+              {state.lastSyncedAt ? '重新登录' : '登录'}
+            </Button>
+          </div>
         </div>
       </header>
 

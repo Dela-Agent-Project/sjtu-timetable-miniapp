@@ -22,9 +22,3 @@ body {
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
