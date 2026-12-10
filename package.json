@@ -1,0 +1,62 @@
+{
+  "name": "sjtu-timetable-miniapp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "上海交通大学课表的独立 MiniMax Code Mini App",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dela-Agent-Project/sjtu-timetable-miniapp.git"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings src scripts tests vite.config.ts",
+    "format": "oxfmt --write src scripts tests package.json tsconfig.json vite.config.ts index.html README.md docs skills servers.mcp.json .github .oxfmtrc.json .oxlintrc.json .minimax-plugin/plugin.json miniapp/miniapp.json",
+    "format:check": "oxfmt --check src scripts tests package.json tsconfig.json vite.config.ts index.html README.md docs skills servers.mcp.json .github .oxfmtrc.json .oxlintrc.json .minimax-plugin/plugin.json miniapp/miniapp.json",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "npm run typecheck && npm run boundaries && npm run lint && npm run format:check && npm test",
+    "package": "tsx scripts/package.ts",
+    "verify:package": "tsx scripts/verify-package.ts",
+    "boundaries": "tsx scripts/check-boundaries.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.5.0",
+    "@tanstack/react-query": "5.108.7",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.89.0",
+    "playwright-core": "1.65.2",
+    "radix-ui": "1.6.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.6.0",
+    "zod": "4.6.7",
+    "zustand": "5.0.15"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@resvg/resvg-js": "2.6.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "esbuild": "0.28.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vite": "8.4.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "mcode": {
+    "schemaVersion": 2,
+    "miniApp": "./miniapp/miniapp.json"
+  }
+}

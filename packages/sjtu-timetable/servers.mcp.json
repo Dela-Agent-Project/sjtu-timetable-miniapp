@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "sjtu-timetable": {
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:9/mcp/timetable",
+      "headers": {},
+      "description": "按上海时区查询本机已同步的交大课表，不执行登录或修改课程。"
+    }
+  }
+}

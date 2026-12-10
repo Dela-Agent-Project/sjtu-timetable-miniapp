@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "name": "sjtu-timetable",
+  "displayName": "交大课表",
+  "version": "0.1.0",
+  "description": "查看交大本科生、研究生课表，按日期查询已同步的课程。",
+  "author": "Chang-Yo",
+  "icon": "icon.png",
+  "category": "Education",
+  "exampleQueries": ["打开交大课表", "我明天有什么课", "查询本周的课程和教室"],
+  "apps": [],
+  "mcpServers": ["servers.mcp.json"],
+  "skills": ["skills/curriculum/SKILL.md"]
+}
